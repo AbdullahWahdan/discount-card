@@ -1,0 +1,17 @@
+# Python files
+*.py
+*.pyc
+__pycache__/
+
+# Text files
+*.txt
+
+# Excel files
+*.xlsx
+*.xls
+
+# Output files
+output.txt
+columns.txt
+headers.txt
+all_keys.txt

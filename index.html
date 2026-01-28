@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بطاقة الخصم - Discount Card</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">🎫 دليل بطاقة الخصم</h1>
+                <p class="subtitle">ابحث عن مقدمي الخدمات والخصومات المتاحة</p>
+            </div>
+            <div class="stats">
+                <div class="stat-card">
+                    <span class="stat-value" id="totalCount">0</span>
+                    <span class="stat-label">إجمالي السجلات</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="filteredCount">0</span>
+                    <span class="stat-label">النتائج المعروضة</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Filters Section -->
+        <section class="filters-section">
+            <div class="filters-header">
+                <h2>🔍 البحث والتصفية</h2>
+                <button class="btn btn-clear" id="clearFilters">مسح الفلاتر</button>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input"
+                    placeholder="ابحث في جميع الحقول (الاسم، العنوان، الملاحظات...)">
+                <span class="search-icon">🔎</span>
+            </div>
+
+            <!-- Filter Grid -->
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label for="filterGovernorate">المحافظة</label>
+                    <select id="filterGovernorate" class="filter-select">
+                        <option value="">الكل</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterArea">المنطقة</label>
+                    <select id="filterArea" class="filter-select">
+                        <option value="">الكل</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterProviderType">نوع مقدم الخدمة</label>
+                    <select id="filterProviderType" class="filter-select">
+                        <option value="">الكل</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterMainSpecialty">التخصص الرئيسي</label>
+                    <select id="filterMainSpecialty" class="filter-select">
+                        <option value="">الكل</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterSubSpecialty">التخصص الفرعي</label>
+                    <select id="filterSubSpecialty" class="filter-select">
+                        <option value="">الكل</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>جاري تحميل البيانات...</p>
+        </div>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <div class="results-header">
+                <h2>📋 النتائج</h2>
+                <div class="view-controls">
+                    <button class="btn btn-export" id="exportBtn">تصدير النتائج</button>
+                </div>
+            </div>
+
+            <!-- Results Table -->
+            <div class="table-container">
+                <table class="results-table" id="resultsTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>المحافظة</th>
+                            <th>المنطقة</th>
+                            <th>نوع مقدم الخدمة</th>
+                            <th>التخصص الرئيسي</th>
+                            <th>التخصص الفرعي</th>
+                            <th>اسم مقدم الخدمة</th>
+                            <th>العنوان</th>
+                            <th>التليفون</th>
+                            <th>الاسعار المتفق عليها</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody">
+                        <!-- Results will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <button class="btn btn-page" id="prevPage">السابق</button>
+                <span class="page-info" id="pageInfo">صفحة 1 من 1</span>
+                <button class="btn btn-page" id="nextPage">التالي</button>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-icon">🔍</div>
+                <h3>لا توجد نتائج</h3>
+                <p>جرب تغيير معايير البحث أو الفلاتر</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
